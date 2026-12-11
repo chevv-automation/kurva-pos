@@ -19,8 +19,6 @@ Tujuan Produk:
 - Menyimpan riwayat transaksi.
 - Menyediakan ringkasan aktivitas penjualan.
 
-
-
  2. Users & Roles
 
 Sistem memiliki dua jenis pengguna:
@@ -52,7 +50,6 @@ Permissions:
 - Melihat riwayat transaksi.
 - Membatalkan transaksi dengan approval admin.
 
-
  3. Scope & Features
 
  3.1 In Scope
@@ -75,6 +72,9 @@ C. Product Management
 - Update product.
 - Delete product.
 - Menyimpan nama, SKU, kategori, harga, dan stok.
+- Pengurangan stok otomatis setelah transaksi berhasil.
+- Penyesuaian stok manual oleh admin.
+- Pengembalian stok ketika transaksi dibatalkan.
 
 D. Category Management
 - Create category.
@@ -96,30 +96,18 @@ F. Payment
 - Pembayaran QRIS.
 - Menghitung kembalian untuk pembayaran tunai.
 
-G. Inventory Management
-- Pengurangan stok otomatis setelah transaksi berhasil.
-- Penyesuaian stok manual oleh admin.
-- Pengembalian stok ketika transaksi dibatalkan.
-
-H. Transaction Management
+G. Transaction Management
 - Menyimpan transaksi.
 - Melihat riwayat transaksi.
 - Membatalkan transaksi oleh admin atau kasir.
 - Mengunduh struk transaksi dalam format PDF.
 
-I. Dashboard
+H. Dashboard
 - Ringkasan penjualan.
 - Jumlah produk.
 - Ringkasan transaksi.
 
- 3.2 Out of Scope
-
-Belum ditentukan secara final. Fitur tambahan tidak akan dimasukkan ke MVP sebelum kebutuhan dasarnya jelas.
-
-
-
  4. Functional Requirements
-
 
 - Pengguna dapat login 
 - Sistem membatasi akses berdasarkan role 
@@ -128,19 +116,20 @@ Belum ditentukan secara final. Fitur tambahan tidak akan dimasukkan ke MVP sebel
 - Sistem memperbarui stok setelah transaksi berhasil 
 - Sistem mengembalikan stok ketika transaksi dibatalkan 
 - Sistem menyimpan transaksi dan detail produk yang dibeli 
-- Admin dan kasir dapat membatalkan transaksi
 
 - Admin dapat mengelola akun kasir 
 - Admin dapat mengelola produk 
 - Admin dapat mengelola kategori 
 - Admin dapat melakukan penyesuaian stok 
 - Admin dapat melihat dashboard
+- Admin dapat melakukan pembatalan transaksi
 
 - Kasir dapat melihat daftar produk 
 - Kasir dapat mencari produk berdasarkan nama atau SKU 
 - Kasir dapat menambahkan beberapa produk ke keranjang 
 - Kasir dapat menyelesaikan checkout 
 - Kasir dapat memilih metode pembayaran 
+- Kasir dapat melakukan pembatalan transaksi dengan persetujuan admin. 
 
 - Pengguna dapat melihat riwayat transaksi 
 - Pengguna dapat mengunduh struk PDF Admin, Cashier
@@ -161,5 +150,21 @@ Keterangan: Pengguna adalah admin dan kasir.
 - Penyesuaian stok manual hanya dapat dilakukan admin. 
 - Pembayaran tunai harus mendukung perhitungan kembalian. 
 - Transaksi harus menyimpan informasi produk dan harga pada saat transaksi dilakukan. 
+- Pembatalan transaksi melalui kasir harus ditinjau dan disetujui admin. 
+
+6. Page Structure
+    Auth Module:
+    - Login: Autentikasi pengguna (admin & kasir)
+
+    Admin Module:
+    - Dashboard: Ringkasan penjualan, produk
+    - Cashier Management: CRUD akun kasir
+    - Product Management: CRUD produk, penyesuaian stok
+    - Category Management: CRUD kategori
+    - Transaction History: Histori transaksi, detail transaksi, pembatalan, dan pencetakan struk
+
+    Cashier Module:
+    - POS: Memilih Produk, menyimpan pada keranjang, pembayaran dan penyelesaian transaksi
+    - Transaction History: Histori transaksi, detail transaksi, pembatalan melalui persetujuan admin, dan pencetakan struk
 
 End of Document
